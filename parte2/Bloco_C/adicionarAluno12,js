@@ -1,0 +1,32 @@
+const fs = require("fs/promises");
+
+async function adicionarAluno(nome, nota, turma) {
+
+    const dados = await fs.readFile("./dados/alunos.json", "utf8");
+    const alunos = JSON.parse(dados);
+
+    const novoId = alunos.length > 0
+        ? Math.max(...alunos.map(a => a.id)) + 1
+        : 1;
+
+    alunos.push({
+        id: novoId,
+        nome,
+        nota,
+        turma
+    });
+
+    await fs.writeFile(
+        "./dados/alunos.json",
+        JSON.stringify(alunos, null, 2)
+    );
+
+    console.log(`Aluno "${nome}" adicionado com sucesso! (ID: ${novoId})`);
+}
+
+async function main() {
+    await adicionarAluno("Helena Costa", 9.5, "INFO03A");
+    await adicionarAluno("Rafael Nunes", 4.0, "INFO03B");
+}
+
+main();
